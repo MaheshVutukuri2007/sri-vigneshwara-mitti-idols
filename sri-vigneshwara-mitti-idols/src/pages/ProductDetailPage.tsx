@@ -242,7 +242,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   };
 
   const rawImg = product?.images && product.images[selectedImageIdx] ? product.images[selectedImageIdx] : (product?.images && product.images[0] ? product.images[0] : '');
-  const currentImage = rawImg && !rawImg.includes('plant') && !rawImg.includes('1542838132') && !rawImg.includes('grocery') ? rawImg : '';
+  const currentImage = rawImg || '';
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
