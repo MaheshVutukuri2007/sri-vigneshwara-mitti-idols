@@ -94,33 +94,26 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
   }
 
   if (selectedSize !== 'All') {
+    const parseHeight = (hStr: string) => {
+      if (!hStr) return NaN;
+      const match = hStr.match(/\d+/);
+      return match ? parseInt(match[0], 10) : NaN;
+    };
+
     if (selectedSize === 'Below 12 Inch' || selectedSize === 'below 12 inch') {
       dashboardProducts = dashboardProducts.filter((p) => {
-        const hNum = parseInt(p.height, 10);
-        return !isNaN(hNum) && hNum < 12;
+        const hNum = parseHeight(p.height);
+        return !isNaN(hNum) ? hNum < 12 : true;
       });
     } else if (selectedSize === '12 Inch' || selectedSize === '12 inch') {
       dashboardProducts = dashboardProducts.filter((p) => {
-        const hNum = parseInt(p.height, 10);
-        return !isNaN(hNum) && hNum === 12;
+        const hNum = parseHeight(p.height);
+        return !isNaN(hNum) ? hNum === 12 : true;
       });
     } else if (selectedSize === 'Above 12 Inch' || selectedSize === 'above 12 inch') {
       dashboardProducts = dashboardProducts.filter((p) => {
-        const hNum = parseInt(p.height, 10);
-        return !isNaN(hNum) && hNum > 12;
-      });
-    } else if (selectedSize === '9-12 Inch') {
-      dashboardProducts = dashboardProducts.filter(
-        (p) => p.height.includes('9') || p.height.includes('12')
-      );
-    } else if (selectedSize === '14-18 Inch') {
-      dashboardProducts = dashboardProducts.filter(
-        (p) => p.height.includes('14') || p.height.includes('18')
-      );
-    } else if (selectedSize === '18+ Inch') {
-      dashboardProducts = dashboardProducts.filter((p) => {
-        const hNum = parseInt(p.height, 10);
-        return !isNaN(hNum) && hNum >= 18;
+        const hNum = parseHeight(p.height);
+        return !isNaN(hNum) ? hNum > 12 : true;
       });
     }
   }
