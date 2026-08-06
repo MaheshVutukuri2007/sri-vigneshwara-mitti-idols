@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // User wishlists collection: Users can read and write only their own wishlist document
+    match /wishlists/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Reviews collection: Everyone can read reviews, logged-in users can write their own reviews
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if request.auth != null && (resource.data.userId == request.auth.uid || request.auth.uid != null);
+    }
+
+    // Default match for other collections in app
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

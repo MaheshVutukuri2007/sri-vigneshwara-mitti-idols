@@ -1,0 +1,6 @@
+{
+  "name": "Sri Vigneshwara Mitti Idols",
+  "description": "Full-stack e-commerce store for Sri Vigneshwara Mitti Idols with catalog, custom UPI payment verification, order management, and admin dashboard.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
