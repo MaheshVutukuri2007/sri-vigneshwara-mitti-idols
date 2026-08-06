@@ -96,13 +96,14 @@ export const ShopPage: React.FC<ShopPageProps> = ({
     }
 
     if (selectedHeight) {
-      const hNum = parseInt(p.height, 10);
+      const match = p.height ? p.height.match(/\d+/) : null;
+      const hNum = match ? parseInt(match[0], 10) : NaN;
       if (selectedHeight === 'Below 12 Inch') {
-        if (isNaN(hNum) || hNum >= 12) return false;
+        if (!isNaN(hNum) && hNum >= 12) return false;
       } else if (selectedHeight === '12 Inch') {
-        if (isNaN(hNum) || hNum !== 12) return false;
+        if (!isNaN(hNum) && hNum !== 12) return false;
       } else if (selectedHeight === 'Above 12 Inch') {
-        if (isNaN(hNum) || hNum <= 12) return false;
+        if (!isNaN(hNum) && hNum <= 12) return false;
       }
     }
 
