@@ -32,7 +32,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [selectedMaterial, setSelectedMaterial] = useState('');
   const [selectedHeight, setSelectedHeight] = useState('');
-  const [priceRange, setPriceRange] = useState<number>(10000);
+  const [priceRange, setPriceRange] = useState<number>(50000);
   const [onlyInStock, setOnlyInStock] = useState(false);
   const [sortBy, setSortBy] = useState<'newest' | 'popular' | 'price-low' | 'price-high'>('newest');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
@@ -58,9 +58,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
   // Filter Logic
   const filteredProducts = products.filter((p) => {
-    if (!p.isEnabled) return false;
+    if (p.isEnabled === false) return false;
+
     if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
+      const q = searchQuery.toLowerCase().trim();
       const matchName = p.name.toLowerCase().includes(q);
       const matchDesc = p.description.toLowerCase().includes(q);
       const matchCat = p.category.toLowerCase().includes(q);
@@ -68,8 +69,26 @@ export const ShopPage: React.FC<ShopPageProps> = ({
       if (!matchName && !matchDesc && !matchCat && !matchSku) return false;
     }
 
-    if (selectedCategory && p.category.toLowerCase() !== selectedCategory.toLowerCase()) {
-      return false;
+    if (selectedCategory) {
+      const targetCat = selectedCategory.toLowerCase().trim();
+      const pCat = p.category.toLowerCase().trim();
+
+      const matchedByDirect = pCat === targetCat;
+      const matchedBySlug = pCat.replace(/[\s_]+/g, '-') === targetCat.replace(/[\s_]+/g, '-');
+      const matchedBySpaces = pCat.replace(/-/g, ' ') === targetCat.replace(/-/g, ' ');
+      const matchedByPartial = pCat.includes(targetCat) || targetCat.includes(pCat);
+
+      const catObj = categories.find(
+        (c) =>
+          c.name.toLowerCase().trim() === targetCat ||
+          c.slug.toLowerCase().trim() === targetCat ||
+          c.id.toLowerCase().trim() === targetCat
+      );
+      const matchedByCatObj = catObj ? pCat === catObj.name.toLowerCase().trim() : false;
+
+      if (!matchedByDirect && !matchedBySlug && !matchedBySpaces && !matchedByPartial && !matchedByCatObj) {
+        return false;
+      }
     }
 
     if (selectedMaterial && p.material !== selectedMaterial) {
@@ -111,7 +130,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
     setSelectedCategory('');
     setSelectedMaterial('');
     setSelectedHeight('');
-    setPriceRange(10000);
+    setPriceRange(50000);
     setOnlyInStock(false);
   };
 
@@ -290,7 +309,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             <input
               type="range"
               min="500"
-              max="10000"
+              max="50000"
               step="250"
               value={priceRange}
               onChange={(e) => setPriceRange(Number(e.target.value))}
