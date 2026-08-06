@@ -143,7 +143,6 @@ function sanitizeProduct(p: Product): Product {
 
 // Products
 export async function getProducts(): Promise<Product[]> {
-  let hasLocal = false;
   let localProds: Product[] = [];
   try {
     const localStr = localStorage.getItem('om_store_products');
@@ -151,9 +150,6 @@ export async function getProducts(): Promise<Product[]> {
       const parsed = JSON.parse(localStr);
       if (Array.isArray(parsed) && parsed.length > 0) {
         localProds = parsed.map(sanitizeProduct).filter((p) => p && p.id);
-        if (localProds.length > 0) {
-          hasLocal = true;
-        }
       }
     }
   } catch (e) {
@@ -161,7 +157,7 @@ export async function getProducts(): Promise<Product[]> {
   }
 
   try {
-    const snap = await withTimeout(getDocs(collection(db, 'products')), 12000);
+    const snap = await getDocs(collection(db, 'products'));
     if (!snap.empty) {
       const items: Product[] = [];
       snap.forEach((d) => items.push(sanitizeProduct({ ...d.data(), id: d.id } as Product)));
@@ -171,20 +167,14 @@ export async function getProducts(): Promise<Product[]> {
       } catch (e) {}
       return filtered;
     } else {
-      try {
-        localStorage.setItem('om_store_products', JSON.stringify([]));
-      } catch (e) {}
+      if (localProds.length > 0) return localProds;
       return [];
     }
   } catch (err) {
-    console.warn('Firestore getProducts error or timeout, returning local products:', err);
+    console.warn('Firestore getProducts error, falling back to local cache:', err);
+    if (localProds.length > 0) return localProds;
+    return [];
   }
-
-  if (hasLocal) {
-    return localProds;
-  }
-
-  return [];
 }
 
 export async function getProductById(id: string): Promise<Product | null> {
@@ -313,7 +303,6 @@ export async function updateProductStock(id: string, newStock: number): Promise<
 
 // Categories
 export async function getCategories(): Promise<Category[]> {
-  let hasLocal = false;
   let localCats: Category[] = [];
   try {
     const localStr = localStorage.getItem('om_store_categories');
@@ -321,7 +310,6 @@ export async function getCategories(): Promise<Category[]> {
       const parsed = JSON.parse(localStr);
       if (Array.isArray(parsed) && parsed.length > 0) {
         localCats = parsed;
-        hasLocal = true;
       }
     }
   } catch (e) {
@@ -329,7 +317,7 @@ export async function getCategories(): Promise<Category[]> {
   }
 
   try {
-    const snap = await withTimeout(getDocs(collection(db, 'categories')), 12000);
+    const snap = await getDocs(collection(db, 'categories'));
     if (!snap.empty) {
       const items: Category[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...(d.data() as Category) }));
@@ -341,16 +329,14 @@ export async function getCategories(): Promise<Category[]> {
       }
       return sorted;
     } else {
-      try {
-        localStorage.setItem('om_store_categories', JSON.stringify([]));
-      } catch (e) {}
+      if (localCats.length > 0) return localCats;
       return [];
     }
   } catch (err) {
-    console.warn('Firestore getCategories error or timeout:', err);
+    console.warn('Firestore getCategories error:', err);
+    if (localCats.length > 0) return localCats;
+    return [];
   }
-
-  return hasLocal ? localCats : [];
 }
 
 export async function saveCategory(category: Partial<Category> & { id?: string }): Promise<string> {
@@ -745,50 +731,38 @@ export async function deleteCoupon(id: string): Promise<void> {
 const DEFAULT_INITIAL_BANNERS: Banner[] = [];
 
 export async function getBanners(): Promise<Banner[]> {
-  let hasLocal = false;
   let localBanners: Banner[] = [];
   try {
     const localStr = localStorage.getItem('om_store_banners');
     if (localStr !== null) {
       const parsed: Banner[] = JSON.parse(localStr);
-      localBanners = (Array.isArray(parsed) ? parsed : []).filter(
-        (b) => b && b.id && b.imageUrl && b.imageUrl.trim() !== ''
-      );
-      if (localBanners.length > 0) {
-        hasLocal = true;
-      }
+      localBanners = (Array.isArray(parsed) ? parsed : []).filter((b) => b && b.id);
     }
   } catch (e) {
     /* ignore */
   }
 
   try {
-    const snap = await withTimeout(getDocs(collection(db, 'banners')), 12000);
+    const snap = await getDocs(collection(db, 'banners'));
     if (!snap.empty) {
       const items: Banner[] = [];
       snap.forEach((d) => items.push({ ...d.data(), id: d.id } as Banner));
       const sorted = items
-        .filter((b) => b && b.id && b.isActive !== false && b.imageUrl && b.imageUrl.trim() !== '')
+        .filter((b) => b && b.id && b.isActive !== false)
         .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
       try {
         localStorage.setItem('om_store_banners', JSON.stringify(sorted));
       } catch (e) {}
       return sorted;
     } else {
-      try {
-        localStorage.setItem('om_store_banners', JSON.stringify([]));
-      } catch (e) {}
+      if (localBanners.length > 0) return localBanners;
       return [];
     }
   } catch (err) {
-    console.warn('Firestore getBanners error or timeout:', err);
+    console.warn('Firestore getBanners error:', err);
+    if (localBanners.length > 0) return localBanners;
+    return [];
   }
-
-  if (hasLocal) {
-    return localBanners;
-  }
-
-  return [];
 }
 
 export async function saveBanner(banner: Partial<Banner> & { id?: string }): Promise<string> {
