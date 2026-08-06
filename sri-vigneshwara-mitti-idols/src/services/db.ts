@@ -41,8 +41,129 @@ export const INITIAL_CATEGORIES: Category[] = [
   },
 ];
 
-// Default initial products (Empty by default)
-export const INITIAL_PRODUCTS: Product[] = [];
+// Default initial products (Sri Vigneshwara 100% Eco-Friendly Clay Ganesh Idols)
+export const INITIAL_PRODUCTS: Product[] = [
+  {
+    id: 'prod_sri_vigneshwara_classic_12',
+    name: 'Sri Vigneshwara Classic Eco Mitti Ganesh Idol (12 Inch)',
+    slug: 'sri-vigneshwara-classic-eco-mitti-ganesh-idol-12-inch',
+    description: 'Handcrafted by traditional Vijayawada artisans using 100% pure organic river mitti (clay) with natural organic colors. Dissolves naturally in water within 30 minutes during Visarjan.',
+    category: 'Eco-Friendly Clay Ganesh',
+    material: '100% Natural River Mitti (Organic Clay)',
+    height: '12 Inch',
+    weight: '2.5 kg',
+    dimensions: '12x8x6 inch',
+    deliveryTime: 'Same Day / 24 Hours in Vijayawada',
+    sku: 'SVMI-CLAY-12',
+    price: 1499,
+    offerPrice: 999,
+    stock: 25,
+    isFeatured: true,
+    isBestSeller: true,
+    isEnabled: true,
+    images: [],
+    seoTitle: 'Sri Vigneshwara Classic Eco Mitti Ganesh Idol 12 Inch',
+    seoDescription: '100% Biodegradable Eco-Friendly Mitti Ganesh Idol for home puja in Vijayawada.',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: 'prod_sri_vigneshwara_royal_modak_15',
+    name: 'Sri Vigneshwara Royal Modak Mitti Ganesh Idol (15 Inch)',
+    slug: 'sri-vigneshwara-royal-modak-mitti-ganesh-idol-15-inch',
+    description: 'Grand 15-inch handcrafted mitti idol featuring the sacred Modak blessing pose. Made from unbaked river clay that gently returns to Mother Earth during Visarjan.',
+    category: 'Eco-Friendly Clay Ganesh',
+    material: '100% Natural River Mitti (Organic Clay)',
+    height: '15 Inch',
+    weight: '4.0 kg',
+    dimensions: '15x10x8 inch',
+    deliveryTime: 'Same Day / 24 Hours in Vijayawada',
+    sku: 'SVMI-CLAY-15',
+    price: 2199,
+    offerPrice: 1499,
+    stock: 20,
+    isFeatured: true,
+    isBestSeller: true,
+    isEnabled: true,
+    images: [],
+    seoTitle: 'Sri Vigneshwara Royal Modak Mitti Ganesh Idol 15 Inch',
+    seoDescription: 'Beautiful 15 Inch Clay Ganesh Idol with Modak Blessing Pose.',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: 'prod_sri_vigneshwara_seed_ganesh_10',
+    name: 'Sri Vigneshwara Organic Seed Mitti Ganesh Idol (10 Inch)',
+    slug: 'sri-vigneshwara-organic-seed-mitti-ganesh-idol-10-inch',
+    description: 'Innovative seed Ganesha idol embedded with Tulsi and Marigold organic seeds. Perform Visarjan in a flower pot at home and watch Lord Ganesha grow into a green plant!',
+    category: 'Eco-Friendly Clay Ganesh',
+    material: 'Organic Clay with Tulsi & Marigold Seeds',
+    height: '10 Inch',
+    weight: '1.8 kg',
+    dimensions: '10x7x5 inch',
+    deliveryTime: 'Same Day / 24 Hours in Vijayawada',
+    sku: 'SVMI-SEED-10',
+    price: 1199,
+    offerPrice: 799,
+    stock: 30,
+    isFeatured: true,
+    isBestSeller: true,
+    isEnabled: true,
+    images: [],
+    seoTitle: 'Sri Vigneshwara Organic Seed Mitti Ganesh Idol 10 Inch',
+    seoDescription: 'Tree Ganesha - Eco-friendly Seed Ganesh Idol that grows into a plant.',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: 'prod_sri_vigneshwara_grand_18',
+    name: 'Sri Vigneshwara Grand Mitti Ganesh Idol (18 Inch)',
+    slug: 'sri-vigneshwara-grand-mitti-ganesh-idol-18-inch',
+    description: 'Majestic 18-inch Eco-friendly Mitti Ganesh idol for home and apartment celebrations. Includes free shockproof eco-crate packaging and delivery.',
+    category: 'Eco-Friendly Clay Ganesh',
+    material: '100% Natural River Mitti (Organic Clay)',
+    height: '18 Inch',
+    weight: '6.5 kg',
+    dimensions: '18x12x10 inch',
+    deliveryTime: 'Same Day / 24 Hours in Vijayawada',
+    sku: 'SVMI-CLAY-18',
+    price: 3499,
+    offerPrice: 2499,
+    stock: 15,
+    isFeatured: true,
+    isBestSeller: false,
+    isEnabled: true,
+    images: [],
+    seoTitle: 'Sri Vigneshwara Grand Mitti Ganesh Idol 18 Inch',
+    seoDescription: '18 Inch Eco-friendly Mitti Ganesh Idol with shockproof packaging.',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+  {
+    id: 'prod_sri_vigneshwara_compact_8',
+    name: 'Sri Vigneshwara Compact Mitti Ganesh Idol (8 Inch)',
+    slug: 'sri-vigneshwara-compact-mitti-ganesh-idol-8-inch',
+    description: 'Charming 8-inch compact eco clay Ganesha idol ideal for study desks, office mandirs, or apartment pujas.',
+    category: 'Eco-Friendly Clay Ganesh',
+    material: '100% Natural River Mitti (Organic Clay)',
+    height: '8 Inch',
+    weight: '1.2 kg',
+    dimensions: '8x5x4 inch',
+    deliveryTime: 'Same Day / 24 Hours in Vijayawada',
+    sku: 'SVMI-CLAY-08',
+    price: 799,
+    offerPrice: 499,
+    stock: 40,
+    isFeatured: false,
+    isBestSeller: false,
+    isEnabled: true,
+    images: [],
+    seoTitle: 'Sri Vigneshwara Compact Mitti Ganesh Idol 8 Inch',
+    seoDescription: '8 Inch Compact Mitti Ganesh Idol for desk and apartment puja.',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  },
+];
 
 // Default Store Settings
 export const DEFAULT_SETTINGS: StoreSettings = {
@@ -158,6 +279,7 @@ function sanitizeProduct(p: Product): Product {
   });
   return {
     ...p,
+    isEnabled: p.isEnabled !== false,
     images: cleanImages,
   };
 }
@@ -184,24 +306,26 @@ export async function getProducts(): Promise<Product[]> {
       const items: Product[] = [];
       snap.forEach((d) => items.push(sanitizeProduct({ ...d.data(), id: d.id } as Product)));
       const filtered = items.filter((p) => p && p.id && !p.id.startsWith('prod_lalbaugcha_clay_') && !p.id.startsWith('prod_siddhivinayak_clay_') && !p.id.startsWith('prod_dagdusheth_clay_') && !p.id.startsWith('prod_bal_ganesha_seed_'));
-      try {
-        localStorage.setItem('om_store_products', JSON.stringify(filtered));
-      } catch (e) {}
-      return filtered;
-    } else {
-      if (hasLocal && localProds.length > 0) {
-        return localProds;
+      if (filtered.length > 0) {
+        try {
+          localStorage.setItem('om_store_products', JSON.stringify(filtered));
+        } catch (e) {}
+        return filtered;
       }
-      try {
-        localStorage.setItem('om_store_products', JSON.stringify([]));
-      } catch (e) {}
-      return [];
     }
   } catch (err) {
     console.warn('Firestore getProducts error or timeout, returning local products:', err);
   }
 
-  return hasLocal && localProds.length > 0 ? localProds : [];
+  if (hasLocal && localProds.length > 0) {
+    return localProds;
+  }
+
+  try {
+    localStorage.setItem('om_store_products', JSON.stringify(INITIAL_PRODUCTS));
+  } catch (e) {}
+
+  return INITIAL_PRODUCTS;
 }
 
 export async function getProductById(id: string): Promise<Product | null> {
