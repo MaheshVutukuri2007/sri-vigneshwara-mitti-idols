@@ -76,6 +76,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
 
   const featuredProducts = products.filter((p) => p.isFeatured && p.isEnabled !== false);
   const bestSellerProducts = products.filter((p) => p.isBestSeller && p.isEnabled !== false);
+  const displayBestSellers = bestSellerProducts.length > 0 ? bestSellerProducts : products.filter((p) => p.isEnabled !== false);
 
   // Dashboard Idol Filtering
   let dashboardProducts = products.filter((p) => p.isEnabled !== false);
@@ -434,7 +435,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
           <ProductGridSkeleton count={4} />
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {bestSellerProducts.slice(0, 4).map((product) => (
+            {displayBestSellers.slice(0, 4).map((product) => (
               <ProductCard key={product.id} product={product} onSelectProduct={handleSelectProduct} />
             ))}
           </div>
