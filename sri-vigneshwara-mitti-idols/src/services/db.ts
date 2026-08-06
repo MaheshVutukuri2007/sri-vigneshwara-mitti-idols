@@ -185,8 +185,18 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   deliveryNotice: '🚚 100% FREE Express Doorstep Delivery All Over Vijayawada! Eco-friendly shockproof crates included.',
 };
 
-// Default Banners (empty by default)
-export const DEFAULT_BANNERS: Banner[] = [];
+// Default Banners
+export const DEFAULT_BANNERS: Banner[] = [
+  {
+    id: 'ban_sri_vigneshwara_main_1',
+    title: 'Sri Vigneshwara 100% Eco-Friendly Clay Ganesh Idols',
+    imageUrl: 'https://images.unsplash.com/photo-1661858223689-53648fef7648?auto=format&fit=crop&w=1600&q=80',
+    targetUrl: '/shop',
+    displayOrder: 1,
+    showTextOverlay: true,
+    isActive: true,
+  },
+];
 
 // Helper to run promises with a timeout to prevent offline/network hangs
 function withTimeout<T>(promise: Promise<T>, ms: number = 2500): Promise<T> {
@@ -294,18 +304,18 @@ export async function getProducts(): Promise<Product[]> {
       hasLocal = true;
       localProds = (JSON.parse(localStr) as Product[])
         .map(sanitizeProduct)
-        .filter((p) => p && p.id && !p.id.startsWith('prod_lalbaugcha_clay_') && !p.id.startsWith('prod_siddhivinayak_clay_') && !p.id.startsWith('prod_dagdusheth_clay_') && !p.id.startsWith('prod_bal_ganesha_seed_'));
+        .filter((p) => p && p.id);
     }
   } catch (e) {
     /* ignore */
   }
 
   try {
-    const snap = await withTimeout(getDocs(collection(db, 'products')), 2500);
+    const snap = await withTimeout(getDocs(collection(db, 'products')), 5000);
     if (!snap.empty) {
       const items: Product[] = [];
       snap.forEach((d) => items.push(sanitizeProduct({ ...d.data(), id: d.id } as Product)));
-      const filtered = items.filter((p) => p && p.id && !p.id.startsWith('prod_lalbaugcha_clay_') && !p.id.startsWith('prod_siddhivinayak_clay_') && !p.id.startsWith('prod_dagdusheth_clay_') && !p.id.startsWith('prod_bal_ganesha_seed_'));
+      const filtered = items.filter((p) => p && p.id);
       if (filtered.length > 0) {
         try {
           localStorage.setItem('om_store_products', JSON.stringify(filtered));
@@ -467,7 +477,7 @@ export async function getCategories(): Promise<Category[]> {
   }
 
   try {
-    const snap = await withTimeout(getDocs(collection(db, 'categories')), 2000);
+    const snap = await withTimeout(getDocs(collection(db, 'categories')), 5000);
     if (!snap.empty) {
       const items: Category[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...(d.data() as Category) }));
@@ -895,7 +905,7 @@ export async function getBanners(): Promise<Banner[]> {
     if (localStr !== null) {
       const parsed: Banner[] = JSON.parse(localStr);
       localBanners = (Array.isArray(parsed) ? parsed : []).filter(
-        (b) => b && b.id !== 'ban_default_1' && b.imageUrl && b.imageUrl.trim() !== '' && !b.imageUrl.includes('unsplash.com')
+        (b) => b && b.id && b.imageUrl && b.imageUrl.trim() !== ''
       );
       if (localBanners.length > 0) {
         hasLocal = true;
@@ -906,33 +916,29 @@ export async function getBanners(): Promise<Banner[]> {
   }
 
   try {
-    const snap = await withTimeout(getDocs(collection(db, 'banners')), 2000);
+    const snap = await withTimeout(getDocs(collection(db, 'banners')), 5000);
     if (!snap.empty) {
       const items: Banner[] = [];
       snap.forEach((d) => items.push({ ...d.data(), id: d.id } as Banner));
       const sorted = items
-        .filter((b) => b.isActive !== false && b.id !== 'ban_default_1' && b.imageUrl && b.imageUrl.trim() !== '' && !b.imageUrl.includes('unsplash.com'))
+        .filter((b) => b && b.id && b.isActive !== false && b.imageUrl && b.imageUrl.trim() !== '')
         .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
-      try {
-        localStorage.setItem('om_store_banners', JSON.stringify(sorted));
-      } catch (e) {
-        /* ignore */
+      if (sorted.length > 0) {
+        try {
+          localStorage.setItem('om_store_banners', JSON.stringify(sorted));
+        } catch (e) {}
+        return sorted;
       }
-      return sorted;
-    } else {
-      if (hasLocal) {
-        return localBanners;
-      }
-      try {
-        localStorage.setItem('om_store_banners', JSON.stringify([]));
-      } catch (e) {}
-      return [];
     }
   } catch (err) {
     console.warn('Firestore getBanners error or timeout:', err);
   }
 
-  return hasLocal ? localBanners : [];
+  if (hasLocal && localBanners.length > 0) {
+    return localBanners;
+  }
+
+  return DEFAULT_BANNERS;
 }
 
 export async function saveBanner(banner: Partial<Banner> & { id?: string }): Promise<string> {
