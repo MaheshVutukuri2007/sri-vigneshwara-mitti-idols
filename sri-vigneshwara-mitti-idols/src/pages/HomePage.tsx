@@ -120,9 +120,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
 
   if (selectedTag !== 'All') {
     if (selectedTag === 'Best Sellers') {
-      dashboardProducts = dashboardProducts.filter((p) => p.isBestSeller);
+      const bs = dashboardProducts.filter((p) => p.isBestSeller);
+      if (bs.length > 0) dashboardProducts = bs;
     } else if (selectedTag === 'Featured') {
-      dashboardProducts = dashboardProducts.filter((p) => p.isFeatured);
+      const ft = dashboardProducts.filter((p) => p.isFeatured);
+      if (ft.length > 0) dashboardProducts = ft;
     } else if (selectedTag === 'Low Stock') {
       dashboardProducts = dashboardProducts.filter((p) => p.stock > 0 && p.stock < 5);
     }
