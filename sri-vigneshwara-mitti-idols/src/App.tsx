@@ -47,13 +47,14 @@ import { seedStoreIfEmpty } from './services/db';
 import { OrderNotificationWatcher } from './components/OrderNotificationWatcher';
 
 const MainAppContent: React.FC = () => {
-  const { userProfile, isAdmin } = useAuth();
+  const { currentUser, userProfile, isAdmin } = useAuth();
   const [currentTab, setCurrentTab] = useState<string>('home');
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
   const [shopSearchQuery, setShopSearchQuery] = useState('');
   const [shopCategory, setShopCategory] = useState('');
   const [adminModule, setAdminModule] = useState<string>('dashboard');
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [pendingTabAfterAuth, setPendingTabAfterAuth] = useState<string | null>(null);
   const [activeRefCode, setActiveRefCode] = useState<string | null>(null);
 
   // Check initial URL path and referral code on mount
@@ -80,6 +81,19 @@ const MainAppContent: React.FC = () => {
 
   const handleNavigate = (tab: string, param?: string) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    if (tab === 'checkout' && !currentUser) {
+      setPendingTabAfterAuth('checkout');
+      setAuthModalOpen(true);
+      return;
+    }
+
+    if ((tab === 'orders' || tab === 'profile') && !currentUser) {
+      setPendingTabAfterAuth(tab);
+      setAuthModalOpen(true);
+      return;
+    }
+
     if (tab === 'product-detail' && param) {
       setSelectedProductId(param);
     } else if (tab === 'admin-dashboard' && param) {
@@ -284,7 +298,16 @@ const MainAppContent: React.FC = () => {
         <span>WhatsApp: 9390538027</span>
       </a>
 
-      <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
+      <AuthModal
+        isOpen={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        onSuccess={() => {
+          if (pendingTabAfterAuth) {
+            setCurrentTab(pendingTabAfterAuth);
+            setPendingTabAfterAuth(null);
+          }
+        }}
+      />
       <CompareBar />
       <CompareModal onBuyNow={(p) => handleNavigate('checkout')} />
       <OrderNotificationWatcher onNavigateToOrders={() => handleNavigate('orders')} />
