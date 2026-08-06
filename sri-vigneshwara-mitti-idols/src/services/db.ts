@@ -35,121 +35,14 @@ export const INITIAL_CATEGORIES: Category[] = [
     id: 'eco-friendly-clay-ganesh',
     name: 'Eco-Friendly Clay Ganesh',
     slug: 'eco-friendly-clay-ganesh',
-    image: 'https://images.unsplash.com/photo-1628102491629-778571d893a3?w=800&auto=format&fit=crop&q=80',
+    image: '',
     description: '100% Biodegradable natural eco-friendly clay Ganesh idols. Dissolves naturally in water during Visarjan.',
     displayOrder: 1,
   },
 ];
 
-// Default initial products
-export const INITIAL_PRODUCTS: Product[] = [
-  {
-    id: 'prod_lalbaugcha_clay_1',
-    name: 'Lalbaugcha Raja Style Clay Ganesh Idol',
-    slug: 'lalbaugcha-raja-style-clay-ganesh-idol',
-    description: 'Majestic 14-inch Lalbaugcha Raja posture Ganesh idol, handcrafted from 100% natural river mitti (clay) with organic turmeric and kumkum colors. Fully biodegradable for home Visarjan.',
-    category: 'Eco-Friendly Clay Ganesh',
-    material: '100% Pure River Clay (Mitti)',
-    height: '14 Inch',
-    weight: '3.5 kg',
-    dimensions: '14 x 10 x 8 inch',
-    deliveryTime: '2-3 Days Free Vijayawada Delivery',
-    sku: 'OSGI-CLAY-1001',
-    price: 2499,
-    offerPrice: 1899,
-    stock: 12,
-    isFeatured: true,
-    isBestSeller: true,
-    isEnabled: true,
-    images: [
-      'https://images.unsplash.com/photo-1628102491629-778571d893a3?w=1000&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=1000&auto=format&fit=crop&q=80',
-    ],
-    seoTitle: 'Lalbaugcha Raja Clay Ganesh Idol Vijayawada',
-    seoDescription: 'Buy 100% Eco-Friendly Clay Lalbaugcha Raja Ganesh Idol in Vijayawada with Free Delivery.',
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  },
-  {
-    id: 'prod_siddhivinayak_clay_2',
-    name: 'Siddhi Vinayaka Natural Mitti Ganesh Idol',
-    slug: 'siddhi-vinayaka-natural-mitti-ganesh-idol',
-    description: 'Serene 12-inch Siddhi Vinayaka posture eco-friendly clay idol. Hand-carved by traditional Vijayawada artisans. Dissolves within 45 minutes in water bucket.',
-    category: 'Eco-Friendly Clay Ganesh',
-    material: 'Natural Clay (Mitti)',
-    height: '12 Inch',
-    weight: '2.8 kg',
-    dimensions: '12 x 9 x 7 inch',
-    deliveryTime: '1-2 Days Free Vijayawada Delivery',
-    sku: 'OSGI-CLAY-1002',
-    price: 1899,
-    offerPrice: 1399,
-    stock: 18,
-    isFeatured: true,
-    isBestSeller: false,
-    isEnabled: true,
-    images: [
-      'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=1000&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1628102491629-778571d893a3?w=1000&auto=format&fit=crop&q=80',
-    ],
-    seoTitle: 'Siddhi Vinayaka Eco Clay Ganesh Idol',
-    seoDescription: 'Handcrafted natural clay Siddhi Vinayaka idol for home pooja.',
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  },
-  {
-    id: 'prod_dagdusheth_clay_3',
-    name: 'Dagdusheth Style Grand Clay Ganesh Idol',
-    slug: 'dagdusheth-style-grand-clay-ganesh-idol',
-    description: 'Grand 18-inch ornamentally detailed Dagdusheth posture clay Ganesha. Made with unbaked clay and water-soluble herbal paints.',
-    category: 'Eco-Friendly Clay Ganesh',
-    material: 'Unbaked River Clay & Herbal Paints',
-    height: '18 Inch',
-    weight: '5.2 kg',
-    dimensions: '18 x 12 x 10 inch',
-    deliveryTime: '2-3 Days Free Vijayawada Delivery',
-    sku: 'OSGI-CLAY-1003',
-    price: 3499,
-    offerPrice: 2799,
-    stock: 8,
-    isFeatured: false,
-    isBestSeller: true,
-    isEnabled: true,
-    images: [
-      'https://images.unsplash.com/photo-1628102491629-778571d893a3?w=1000&auto=format&fit=crop&q=80',
-    ],
-    seoTitle: 'Dagdusheth Eco Clay Ganesh Idol',
-    seoDescription: 'Eco-friendly Dagdusheth style clay Ganesh idol.',
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  },
-  {
-    id: 'prod_bal_ganesha_seed_4',
-    name: 'Plant-a-Ganesha Seed Clay Idol with Tulsi Seeds',
-    slug: 'plant-a-ganesha-seed-clay-idol-with-tulsi-seeds',
-    description: 'Innovative 9-inch Tree Ganesha idol embedded with organic Tulsi and Marigold seeds. Grow a sacred Tulsi plant at home after Visarjan.',
-    category: 'Eco-Friendly Clay Ganesh',
-    material: 'Natural Mitti + Organic Seeds & Pot',
-    height: '9 Inch',
-    weight: '1.8 kg',
-    dimensions: '9 x 7 x 6 inch',
-    deliveryTime: '1-2 Days Free Vijayawada Delivery',
-    sku: 'OSGI-CLAY-1004',
-    price: 1299,
-    offerPrice: 999,
-    stock: 25,
-    isFeatured: true,
-    isBestSeller: true,
-    isEnabled: true,
-    images: [
-      'https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=1000&auto=format&fit=crop&q=80',
-    ],
-    seoTitle: 'Tree Ganesha Seed Clay Idol',
-    seoDescription: 'Plant-a-Ganesha Seed Clay Idol embedded with Tulsi seeds.',
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  },
-];
+// Default initial products (Empty by default)
+export const INITIAL_PRODUCTS: Product[] = [];
 
 // Default Store Settings
 export const DEFAULT_SETTINGS: StoreSettings = {
@@ -247,11 +140,12 @@ export async function saveUserProfile(profile: UserProfile): Promise<void> {
   }
 }
 
-// Helper to sanitize product images and remove invalid/plant/grocery images
+// Helper to sanitize product images and remove invalid/plant/grocery/unsplash sample images
 function sanitizeProduct(p: Product): Product {
   const cleanImages = (p.images || []).filter((imgUrl) => {
     if (!imgUrl) return false;
     if (
+      imgUrl.includes('unsplash.com') ||
       imgUrl.includes('1567591370501') ||
       imgUrl.includes('plant') ||
       imgUrl.includes('1542838132') ||
@@ -276,7 +170,9 @@ export async function getProducts(): Promise<Product[]> {
     const localStr = localStorage.getItem('om_store_products');
     if (localStr !== null) {
       hasLocal = true;
-      localProds = (JSON.parse(localStr) as Product[]).map(sanitizeProduct);
+      localProds = (JSON.parse(localStr) as Product[])
+        .map(sanitizeProduct)
+        .filter((p) => p && p.id && !p.id.startsWith('prod_lalbaugcha_clay_') && !p.id.startsWith('prod_siddhivinayak_clay_') && !p.id.startsWith('prod_dagdusheth_clay_') && !p.id.startsWith('prod_bal_ganesha_seed_'));
     }
   } catch (e) {
     /* ignore */
@@ -287,24 +183,25 @@ export async function getProducts(): Promise<Product[]> {
     if (!snap.empty) {
       const items: Product[] = [];
       snap.forEach((d) => items.push(sanitizeProduct({ ...d.data(), id: d.id } as Product)));
+      const filtered = items.filter((p) => p && p.id && !p.id.startsWith('prod_lalbaugcha_clay_') && !p.id.startsWith('prod_siddhivinayak_clay_') && !p.id.startsWith('prod_dagdusheth_clay_') && !p.id.startsWith('prod_bal_ganesha_seed_'));
       try {
-        localStorage.setItem('om_store_products', JSON.stringify(items));
+        localStorage.setItem('om_store_products', JSON.stringify(filtered));
       } catch (e) {}
-      return items;
+      return filtered;
     } else {
       if (hasLocal && localProds.length > 0) {
         return localProds;
       }
       try {
-        localStorage.setItem('om_store_products', JSON.stringify(INITIAL_PRODUCTS));
+        localStorage.setItem('om_store_products', JSON.stringify([]));
       } catch (e) {}
-      return INITIAL_PRODUCTS;
+      return [];
     }
   } catch (err) {
     console.warn('Firestore getProducts error or timeout, returning local products:', err);
   }
 
-  return hasLocal && localProds.length > 0 ? localProds : INITIAL_PRODUCTS;
+  return hasLocal && localProds.length > 0 ? localProds : [];
 }
 
 export async function getProductById(id: string): Promise<Product | null> {
@@ -829,53 +726,16 @@ export async function updateStoreSettings(settings: StoreSettings): Promise<void
 }
 
 // Coupons
-const DEFAULT_COUPONS: Coupon[] = [
-  {
-    id: 'cp_default_devotee10',
-    code: 'DEVOTEE10',
-    discountType: 'percentage',
-    discountValue: 10,
-    minOrderAmount: 0,
-    maxDiscountAmount: 500,
-    expiryDate: '2030-12-31T23:59:59.000Z',
-    isActive: true,
-    usageCount: 42,
-  },
-  {
-    id: 'cp_default_refer250',
-    code: 'REFER250',
-    discountType: 'fixed',
-    discountValue: 250,
-    minOrderAmount: 999,
-    expiryDate: '2030-12-31T23:59:59.000Z',
-    isActive: true,
-    usageCount: 18,
-  },
-  {
-    id: 'cp_default_ganesh10',
-    code: 'GANESH10',
-    discountType: 'percentage',
-    discountValue: 10,
-    minOrderAmount: 500,
-    maxDiscountAmount: 300,
-    expiryDate: '2030-12-31T23:59:59.000Z',
-    isActive: true,
-    usageCount: 89,
-  },
-];
+const DEFAULT_COUPONS: Coupon[] = [];
 
 export async function getCoupons(): Promise<Coupon[]> {
   try {
     const snap = await getDocs(collection(db, 'coupons'));
     const items: Coupon[] = [];
     snap.forEach((d) => items.push({ ...d.data(), id: d.id } as Coupon));
-
-    const combinedMap = new Map<string, Coupon>();
-    DEFAULT_COUPONS.forEach((c) => combinedMap.set(c.code.toUpperCase(), c));
-    items.forEach((c) => combinedMap.set(c.code.toUpperCase(), c));
-    return Array.from(combinedMap.values());
+    return items;
   } catch {
-    return DEFAULT_COUPONS;
+    return [];
   }
 }
 
@@ -911,7 +771,7 @@ export async function getBanners(): Promise<Banner[]> {
     if (localStr !== null) {
       const parsed: Banner[] = JSON.parse(localStr);
       localBanners = (Array.isArray(parsed) ? parsed : []).filter(
-        (b) => b && b.id !== 'ban_default_1' && b.imageUrl && b.imageUrl.trim() !== ''
+        (b) => b && b.id !== 'ban_default_1' && b.imageUrl && b.imageUrl.trim() !== '' && !b.imageUrl.includes('unsplash.com')
       );
       if (localBanners.length > 0) {
         hasLocal = true;
@@ -927,7 +787,7 @@ export async function getBanners(): Promise<Banner[]> {
       const items: Banner[] = [];
       snap.forEach((d) => items.push({ ...d.data(), id: d.id } as Banner));
       const sorted = items
-        .filter((b) => b.isActive !== false && b.id !== 'ban_default_1' && b.imageUrl && b.imageUrl.trim() !== '')
+        .filter((b) => b.isActive !== false && b.id !== 'ban_default_1' && b.imageUrl && b.imageUrl.trim() !== '' && !b.imageUrl.includes('unsplash.com'))
         .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
       try {
         localStorage.setItem('om_store_banners', JSON.stringify(sorted));
