@@ -352,6 +352,13 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigate, onOpenAu
 
   const handlePlaceOrderClick = () => {
     setErrorMsg('');
+
+    if (!currentUser) {
+      setErrorMsg('Please sign in to place your order. Your cart items are saved!');
+      onOpenAuth();
+      return;
+    }
+
     let shippingAddr = getActiveAddress();
 
     // If no address selected or found, try auto-saving if form fields are provided
@@ -475,6 +482,23 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigate, onOpenAu
           Complete your delivery address and payment verification
         </p>
       </div>
+
+      {!currentUser && (
+        <div className="p-4 bg-amber-100/90 border border-amber-300 rounded-2xl flex items-center justify-between flex-wrap gap-3 shadow-xs">
+          <div className="space-y-0.5">
+            <h4 className="font-serif font-bold text-amber-950 text-xs sm:text-sm">⚡ Almost there! Please sign in to place your order.</h4>
+            <p className="text-[11px] text-amber-900/90">
+              Your cart items are safely saved. Sign in or create an account to save your delivery address and view live order tracking.
+            </p>
+          </div>
+          <button
+            onClick={onOpenAuth}
+            className="px-5 py-2.5 bg-amber-800 hover:bg-amber-900 text-white font-bold text-xs rounded-xl shadow-md transition-all active:scale-95"
+          >
+            Sign In / Register
+          </button>
+        </div>
+      )}
 
       {errorMsg && (
         <div className="p-3 bg-red-50 text-red-700 border border-red-200 rounded-xl text-xs flex items-center gap-2">
