@@ -103,17 +103,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
     if (selectedSize === 'Below 12 Inch' || selectedSize === 'below 12 inch') {
       dashboardProducts = dashboardProducts.filter((p) => {
         const hNum = parseHeight(p.height);
-        return !isNaN(hNum) ? hNum < 12 : true;
+        return isNaN(hNum) ? true : hNum < 12;
       });
     } else if (selectedSize === '12 Inch' || selectedSize === '12 inch') {
       dashboardProducts = dashboardProducts.filter((p) => {
         const hNum = parseHeight(p.height);
-        return !isNaN(hNum) ? hNum === 12 : true;
+        return isNaN(hNum) ? true : hNum === 12;
       });
     } else if (selectedSize === 'Above 12 Inch' || selectedSize === 'above 12 inch') {
       dashboardProducts = dashboardProducts.filter((p) => {
         const hNum = parseHeight(p.height);
-        return !isNaN(hNum) ? hNum > 12 : true;
+        return isNaN(hNum) ? true : hNum >= 12;
       });
     }
   }
