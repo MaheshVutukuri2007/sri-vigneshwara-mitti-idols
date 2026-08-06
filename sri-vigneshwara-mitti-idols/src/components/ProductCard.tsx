@@ -21,8 +21,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelectProdu
   const isCompared = isInCompare(product.id);
 
   const rawImage = product.images && product.images[0] ? product.images[0] : '';
-  // Do not inject default placeholder image URLs before or instead of the actual image
-  const imageUrl = rawImage && !rawImage.includes('plant') ? rawImage : '';
+  const imageUrl = rawImage || '';
 
   const isDiscounted = product.offerPrice && product.offerPrice < product.price;
   const discountPercent = isDiscounted
