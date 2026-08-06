@@ -157,7 +157,7 @@ export async function getProducts(): Promise<Product[]> {
   }
 
   try {
-    const snap = await getDocs(collection(db, 'products'));
+    const snap = await withTimeout(getDocs(collection(db, 'products')), 3500);
     if (!snap.empty) {
       const items: Product[] = [];
       snap.forEach((d) => items.push(sanitizeProduct({ ...d.data(), id: d.id } as Product)));
@@ -317,7 +317,7 @@ export async function getCategories(): Promise<Category[]> {
   }
 
   try {
-    const snap = await getDocs(collection(db, 'categories'));
+    const snap = await withTimeout(getDocs(collection(db, 'categories')), 3500);
     if (!snap.empty) {
       const items: Category[] = [];
       snap.forEach((d) => items.push({ id: d.id, ...(d.data() as Category) }));
@@ -728,7 +728,17 @@ export async function deleteCoupon(id: string): Promise<void> {
 }
 
 // Banners
-const DEFAULT_INITIAL_BANNERS: Banner[] = [];
+const DEFAULT_INITIAL_BANNERS: Banner[] = [
+  {
+    id: 'default_banner_1',
+    title: 'Sri Vigneshwara Eco-Friendly Clay Ganesh Idols',
+    imageUrl: 'https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?q=80&w=1600&auto=format&fit=crop',
+    targetUrl: 'shop',
+    displayOrder: 1,
+    showTextOverlay: true,
+    isActive: true,
+  },
+];
 
 export async function getBanners(): Promise<Banner[]> {
   let localBanners: Banner[] = [];
@@ -743,7 +753,7 @@ export async function getBanners(): Promise<Banner[]> {
   }
 
   try {
-    const snap = await getDocs(collection(db, 'banners'));
+    const snap = await withTimeout(getDocs(collection(db, 'banners')), 3500);
     if (!snap.empty) {
       const items: Banner[] = [];
       snap.forEach((d) => items.push({ ...d.data(), id: d.id } as Banner));
@@ -753,15 +763,15 @@ export async function getBanners(): Promise<Banner[]> {
       try {
         localStorage.setItem('om_store_banners', JSON.stringify(sorted));
       } catch (e) {}
-      return sorted;
+      return sorted.length > 0 ? sorted : DEFAULT_INITIAL_BANNERS;
     } else {
       if (localBanners.length > 0) return localBanners;
-      return [];
+      return DEFAULT_INITIAL_BANNERS;
     }
   } catch (err) {
     console.warn('Firestore getBanners error:', err);
     if (localBanners.length > 0) return localBanners;
-    return [];
+    return DEFAULT_INITIAL_BANNERS;
   }
 }
 
