@@ -1,12 +1,9 @@
 {
   "projectId": "sri-vigneshwara-mitti-idols",
-  "appId": "1:170569048947:web:ae6ed9d11b44b646b21b06",
-  "apiKey": "AIzaSyBDziDkwUav7evQqXe2hFPD2sJco3q8QpI",
+  "appId": "1:960974539983:web:ad724f9855a8e8dbe0fbba",
+  "apiKey": "AIzaSyCeLJbC2jEKf5ENA1Pjcl23-p3nuQkxolc",
   "authDomain": "sri-vigneshwara-mitti-idols.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-omsaiganeshidols-d7bd37bc-e2e3-433d-9e6e-6f4cf85ed82f",
-  "storageBucket": "gen-lang-client-0798754615.firebasestorage.app",
-  "messagingSenderId": "170569048947",
-  "measurementId": "",
-  "oAuthClientId": "170569048947-r1gf6up3odktcepgnqhc6ouof5u5fm3p.apps.googleusercontent.com",
-  "recaptchaSiteKey": ""
+  "storageBucket": "sri-vigneshwara-mitti-idols.firebasestorage.app",
+  "messagingSenderId": "960974539983",
+  "measurementId": "G-TZDXZJJQV7"
 }
