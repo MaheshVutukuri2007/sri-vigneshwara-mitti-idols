@@ -74,11 +74,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectProduct 
     return () => clearInterval(timer);
   }, [banners]);
 
-  const featuredProducts = products.filter((p) => p.isFeatured && p.isEnabled);
-  const bestSellerProducts = products.filter((p) => p.isBestSeller && p.isEnabled);
+  const featuredProducts = products.filter((p) => p.isFeatured && p.isEnabled !== false);
+  const bestSellerProducts = products.filter((p) => p.isBestSeller && p.isEnabled !== false);
 
   // Dashboard Idol Filtering
-  let dashboardProducts = products.filter((p) => p.isEnabled);
+  let dashboardProducts = products.filter((p) => p.isEnabled !== false);
 
   if (searchQuery.trim()) {
     const q = searchQuery.toLowerCase().trim();
